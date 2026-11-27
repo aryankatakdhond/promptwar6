@@ -42,12 +42,16 @@ Keep the API key on the server. Without a key, the assistant clearly identifies 
 
 ## Project structure
 
-- `src/App.tsx`: responsive app shell, feature views and local preferences.
+- `src/App.tsx`: app shell, navigation, data loading and feature state.
+- `src/pages/DashboardPages.tsx`: landing and air-quality overview views.
+- `src/pages/PlanningPages.tsx`: daily, outdoor, transport and indoor guidance views.
 - `src/pages/AssistantPage.tsx`: assistant interface, loaded on demand.
-- `src/components/`: reusable page heading and error boundary.
+- `src/components/`: reusable page heading, settings dialog and error boundary.
 - `src/services/airQuality.ts`: validated geocoding/forecast integration and US AQI interpretation.
 - `src/services/assistant.ts`: assistant API client and offline deterministic guidance.
+- `src/services/preferences.ts`: validated household preferences and supported options.
 - `src/services/trips.ts`: local trip-record validation and date summaries.
+- `src/utils/`: shared AQI presentation and time-formatting helpers.
 - `server/index.ts`: Express API, validation, security headers, rate limiting, and optional OpenAI Responses API adapter.
 
 ## Deploy to GitHub Pages

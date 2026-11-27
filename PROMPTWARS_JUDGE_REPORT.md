@@ -4,11 +4,11 @@ This is an evidence-based implementation review, not an official PromptWars scor
 
 ## 1. Code quality
 
-**Implemented:** React and TypeScript client, separate validated air-quality, assistant and trip-record services, reusable components, optional onboarding and editable preferences, and local trip records with weekly/monthly summaries. The assistant and impact views are lazy-loaded, and a page-level error boundary provides a recovery screen.
+**Implemented:** React and TypeScript client with a focused app shell and separate dashboard/planning views, reusable components, isolated preference validation, and separate air-quality, assistant and trip-record services. Optional onboarding, editable preferences, and local trip records with weekly/monthly summaries are supported. The assistant and impact views are lazy-loaded, and a page-level error boundary provides a recovery screen.
 
-**Evidence:** `npm run build` completed, including frontend/server type checks and Vite production bundling. `npm run lint` completed without findings. The initial production JavaScript bundle is 375.79 kB / 115.17 kB gzip; the assistant and impact chunks are 3.05 kB / 1.30 kB gzip and 8.09 kB / 2.80 kB gzip. CSS is 45.33 kB / 10.66 kB gzip.
+**Evidence:** `npm run build` completed, including frontend/server type checks and Vite production bundling. `npm run lint` completed without findings. `npm test` passed **36 tests across six files**, including new validation coverage for persisted preferences. The initial production JavaScript bundle is 375.82 kB / 115.46 kB gzip; the assistant and impact chunks are 3.05 kB / 1.30 kB gzip and 8.09 kB / 2.80 kB gzip. CSS is 45.33 kB / 10.66 kB gzip.
 
-**Gaps:** Several other views remain in `src/App.tsx`; further extraction could improve maintainability.
+**Gaps:** `src/App.tsx` still coordinates app state and side effects; no repeatable Playwright end-to-end journey is available yet.
 
 ## 2. Security and privacy
 
@@ -28,7 +28,7 @@ This is an evidence-based implementation review, not an official PromptWars scor
 
 ## 4. Testing
 
-**Automated:** The latest run passed **34 tests** across five files. Coverage includes AQI/service behavior and freshness, recommendation rules, preference-aware assistant fallback, component interactions, onboarding/preferences, transport guidance, trip persistence/validation and date-based summaries, legacy count migration, and axe-core checks. The latest standalone runtime validation passed **5/5**: production build, lint, test suite, Vite home route HTTP 200, and Express health route HTTP 200.
+**Automated:** The latest run passed **36 tests** across six files. Coverage includes AQI/service behavior and freshness, recommendation rules, preference validation, preference-aware assistant fallback, component interactions, onboarding/preferences, transport guidance, trip persistence/validation and date-based summaries, legacy count migration, and axe-core checks. The last standalone runtime validation passed **5/5** before the latest component refactor; the build, lint and test commands all passed again after that refactor.
 
 **Manual browser checks:** All seven app views were opened and measured at 320, 375, 768, 1024 and 1440 px; none had horizontal overflow (35 view/viewport checks). The live Open-Meteo forecast rendered with separate forecast-valid time, retrieval time and fresh status. A fresh browser session also navigated Overview → Today's plan and displayed all three time-grouped recommendations.
 
