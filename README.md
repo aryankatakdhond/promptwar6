@@ -50,6 +50,12 @@ Keep the API key on the server. Without a key, the assistant clearly identifies 
 - `src/services/trips.ts`: local trip-record validation and date summaries.
 - `server/index.ts`: Express API, validation, security headers, rate limiting, and optional OpenAI Responses API adapter.
 
+## Deploy to GitHub Pages
+
+Pushing to `main` runs `.github/workflows/deploy-pages.yml`, which lints, tests, builds and deploys the static frontend. The project Pages URL is `https://aryankatakdhond.github.io/promptwar6/`.
+
+GitHub Pages does not run the Express API. The deployed assistant therefore uses its built-in rules-based guidance when the API endpoint is unavailable; live OpenAI responses require hosting the Express server separately. Keep any API key on that server, never in the frontend or GitHub Pages build.
+
 ## Commands
 
 | Command | Purpose |
